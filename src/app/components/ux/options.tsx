@@ -10,7 +10,8 @@ type ShapeType =
   | "process"
   | "decision"
   | "start"
-  | "text";
+  | "text"
+  | "line";
 
 interface Item {
   id: number;

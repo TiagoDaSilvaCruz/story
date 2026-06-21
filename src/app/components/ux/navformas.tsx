@@ -8,7 +8,8 @@ type ShapeType =
   | "process"
   | "decision"
   | "start"
-  | "text";
+  | "text"
+  | "line";
 
 export default function NavFormas({
   addShape,
@@ -39,6 +40,13 @@ export default function NavFormas({
           className="w-full p-3 bg-zinc-700 rounded hover:bg-zinc-600"
         >
           Triângulo
+        </button>
+
+        <button
+          onClick={() => addShape("line")}
+          className="w-full p-3 bg-zinc-700 rounded hover:bg-zinc-600"
+        >
+          Linha
         </button>
 
         <hr className="my-4" />
