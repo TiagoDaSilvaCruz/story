@@ -71,6 +71,8 @@ function ResizeHandle() {
   const startWidth = useRef(0);
   const startHeight = useRef(0);
 
+  const editorRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     function handleMouseMove(e: MouseEvent) {
       if (!resizing) return;
@@ -100,6 +102,29 @@ function ResizeHandle() {
       className="relative bg-yellow-500 border"
       style={{ width, height }}
     >
+
+      <div className="w-full h-full relative">
+        <label
+          onClick={() => editorRef.current?.focus()}
+          className="absolute inset-0 cursor-text flex items-center justify-center overflow-hidden min-h-0"
+        >
+          <div
+            ref={editorRef}
+            contentEditable
+            suppressContentEditableWarning
+            className="
+              w-full
+              resize-none
+              outline-none
+              bg-transparent
+              overflow-y-auto
+              text-center
+            "
+          ></div>
+        </label>
+      </div>
+
+
       <div
         className="absolute bottom-0 right-0 w-4 h-4 bg-gray-500 cursor-se-resize"
         onMouseDown={(e) => {
@@ -113,25 +138,6 @@ function ResizeHandle() {
           setResizing(true);
         }}
       />
-
-      <div className="w-full h-full flex items-center justify-center overflow-hidden p-2 min-h-0">
-        <div
-          contentEditable
-
-          className="
-            w-full
-            max-h-full
-            overflow-y-auto
-            text-center
-            outline-none
-            whitespace-pre-wrap
-            break-words
-            [overflow-wrap:anywhere]
-            hover:border
-          "
-        >
-        </div>
-      </div>
 
     </div>
   );

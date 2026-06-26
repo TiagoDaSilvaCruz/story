@@ -19,21 +19,6 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET() {
-  try {
-    const filePath = path.join(process.cwd(), "positions.txt");
-    const content = await fs.readFile(filePath, "utf8");
-    const data = JSON.parse(content);
-    return NextResponse.json(data);
-  } catch (err) {
-    console.error("Error loading positions:", err);
-    return NextResponse.json(
-      { ok: false, error: String(err) },
-      { status: 500 }
-    );
-  }
-}
-
 type ShapeType =
   | "square"
   | "circle"

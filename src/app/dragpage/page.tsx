@@ -64,15 +64,7 @@ export default function Editor() {
 
   const dragDisabled = !dragEnabled || shiftPressed;
 
-  const addPage = () => {
-    const newPage: Page = {
-      id: Date.now(),
-      name: `Página ${pages.length + 1}`,
-      items: [],
-    };
-    setPages((prev) => [...prev, newPage]);
-    setCurrentPage(newPage.id);
-  };
+
 
   const addShape = (type: ShapeType) => {
     setPages((prev) =>
@@ -128,9 +120,9 @@ export default function Editor() {
         {/* Abas */}
         <Options
           pages={pages}
+          setPages={setPages}
           currentPage={currentPage}
           setCurrentPage={setCurrentPage}
-          addPage={addPage}
         />
 
         {/* Controles rápidos */}
